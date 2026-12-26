@@ -64,7 +64,7 @@ resource "google_compute_firewall" "pihole_dns" {
     ports    = ["53"]
   }
 
-  source_ranges = ["10.8.0.0/24", "pihole-static-ip/32"]
+  source_ranges = ["10.8.0.0/24"]
   target_tags   = ["pihole"]
 }
 
