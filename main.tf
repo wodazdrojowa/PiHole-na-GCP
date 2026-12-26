@@ -33,7 +33,7 @@ resource "google_compute_firewall" "pihole_ssh" {
     ports    = ["22"]
   }
 
-  source_ranges = ["10.8.0.0/24"]  # ✅ tylko z VPN
+  source_ranges = ["10.8.0.0/24"]  # Only with VPN
   target_tags   = ["pihole"]
   }
 
@@ -64,7 +64,7 @@ resource "google_compute_firewall" "pihole_dns" {
     ports    = ["53"]
   }
 
-  source_ranges = ["0.0.0.0/0"]
+  source_ranges = ["10.8.0.0/24", "pihole_ip/32"]
   target_tags   = ["pihole"]
 }
 
