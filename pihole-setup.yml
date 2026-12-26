@@ -26,7 +26,7 @@
   become: true
   gather_facts: true
   vars:
-    pihole_password: "{{ lookup('env', 'PIHOLE_PASSWORD') | default('ChangeMe123!', true) }}"
+    pihole_password: "{{ lookup('env', 'PIHOLE_PASSWORD')}}" # | default('ChangeMe123!', true) }}"
     domain_name: "{{ lookup('env', 'DOMAIN_NAME') | default('', true) }}"
     email: "{{ lookup('env', 'USER_EMAIL') | default('admin@example.com', true) }}"
     pihole_interface: "{{ ansible_default_ipv4.interface }}"
